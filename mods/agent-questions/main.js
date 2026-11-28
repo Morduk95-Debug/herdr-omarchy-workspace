@@ -20,6 +20,7 @@ import {
   props, run, theme, terminals, agents, exec, hc, readTextFile, appHome, notify, shared, setShared,
   closeOverlay, checking,
 } from "herdr";
+import { statusQuestions } from "./statusQuestions.js";
 
 const SHARED = "agent-questions";
 const DISMISSED = "agent-questions.dismissed";
@@ -66,6 +67,9 @@ async function scan() {
       found.push({ ...q, terminal: on ? `${on}/${q.terminal}` : q.terminal, key: `${on ?? ""}:${q.key}` });
     }
   }
+  // Claude Code questions still waiting are not in the transcript yet: take them from Herdr's status.
+  const local = terminals().filter((t) => machineOf(t.address) === null && t.state !== "finished");
+  found.push(...statusQuestions(local, found.map((q) => q.terminal)));
   return found.sort((a, b) => b.asked - a.asked);
 }
 
