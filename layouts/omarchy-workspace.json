@@ -46,6 +46,21 @@
           }
         },
         {
+          "id": "linear",
+          "type": "block",
+          "size": {
+            "px": 0
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "linear-dashboard",
+            "props": {
+              "bar": true,
+              "block": "linear"
+            }
+          }
+        },
+        {
           "type": "block",
           "id": "btop",
           "size": {

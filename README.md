@@ -12,6 +12,10 @@
 
 The Omarchy desktop, rebuilt inside Herdr. Your terminals and coding agents sit in flat, square, bordered tiles that float over a wallpaper. Everything you need while agents work is on one screen: which spaces and agents are busy, how much AI quota is left, your files, your Git changes and the whole commit graph. It follows Omarchy closely, down to the themes, the wallpapers, the theme switcher and the keys.
 
+## Omarchy Workspace
+
+This fork adds a workspace layout with pinned chats, running sessions, project folders, per-chat usage and a macOS btop strip. It can also show Linear assignments and mentions in the top bar. [Install Omarchy Workspace](WORKSPACE.md).
+
 ## Highlights
 
 - **Agents at a glance.** The sidebar lists every agent with its live status: working, needs you, done or idle. Tabs show each agent's icon, what it works on and a spinner while it runs. `alt-shift-up` and `alt-shift-down` step through every agent, and `alt-shift-left` and `alt-shift-right` jump to the next tab where one is working or waiting on you.

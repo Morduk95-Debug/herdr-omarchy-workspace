@@ -9,3 +9,7 @@ I valori sotto le chat provengono dai log Codex o dalla status line di Claude Co
 Il launcher di Herdr fornisce a Codex e Claude le istruzioni per aprire le nuove chat indipendenti con `hc run --bg`. La sidebar mostra gli agenti che Herdr Core rileva. I subagenti interni al provider appartengono alla rispettiva sessione.
 
 Il tema e il wallpaper provengono dal repository Omarchy. I mod btop e Domande agenti derivano da [herdr-mods](https://github.com/l1ego/herdr-mods). Le licenze sono nella radice.
+
+## Linear
+
+Installa [Linear Dashboard for Herdr](https://github.com/Morduk95-Debug/herdr-linear) e collega il tuo account. La barra del tema mostra le tre issue assegnate più urgenti e l’ultima menzione da leggere. Ogni voce apre la relativa scheda del pannello.
