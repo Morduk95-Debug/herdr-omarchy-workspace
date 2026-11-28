@@ -1,0 +1,197 @@
+{
+  "id": "root",
+  "type": "column",
+  "titlebar": "none",
+  "traffic_lights": [
+    12,
+    12
+  ],
+  "theme": {
+    "dark": "workspace-tokyo-night",
+    "light": "catppuccin-latte"
+  },
+  "font": "JetBrains Mono",
+  "ui_font": "Geist",
+  "background": {
+    "image": "backgrounds/omarchy/tokyo-night/1-winding-road.webp",
+    "fit": "cover"
+  },
+  "terminal_padding": [
+    12,
+    12
+  ],
+  "resizable": false,
+  "children": [
+    {
+      "id": "topbar",
+      "type": "row",
+      "size": {
+        "px": 37
+      },
+      "background": "chrome",
+      "resizable": false,
+      "children": [
+        {
+          "type": "block",
+          "id": "bar-left",
+          "size": {
+            "weight": 1
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "workspace-bar",
+            "props": {
+              "part": "left"
+            }
+          }
+        },
+        {
+          "type": "block",
+          "id": "btop",
+          "size": {
+            "px": 230
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "btop",
+            "props": {
+              "block": "btop",
+              "compact": true
+            }
+          }
+        },
+        {
+          "type": "block",
+          "id": "bar-tools",
+          "size": {
+            "px": 205
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "workspace-bar",
+            "props": {
+              "part": "tools"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "type": "row",
+      "padding": 10,
+      "gap": 10,
+      "resizable": true,
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": {
+            "px": 346
+          },
+          "min": 62,
+          "max": 460,
+          "resizable": false,
+          "children": [
+            {
+              "type": "block",
+              "id": "sidebar-lists",
+              "background": "chrome",
+              "border": {
+                "width": 2,
+                "color": "border"
+              },
+              "content": {
+                "mod": "workspace-sidebar"
+              }
+            }
+          ],
+          "gap": 10
+        },
+        {
+          "id": "work",
+          "type": "column",
+          "gap": 10,
+          "resizable": false,
+          "children": [
+            {
+              "id": "work-body",
+              "type": "row",
+              "gap": 10,
+              "children": [
+                {
+                  "id": "main",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "pane"
+                        },
+                        "reveal": "always",
+                        "height": 30,
+                        "position": "top"
+                      },
+                      "background": "background",
+                      "border": {
+                        "width": 2,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 2,
+                        "color": "accent"
+                      },
+                      "radius": 0,
+                      "gap": 10,
+                      "lone": true
+                    }
+                  }
+                },
+                {
+                  "id": "panel",
+                  "type": "column",
+                  "children": [
+                    {
+                      "id": "panel-body",
+                      "type": "stack",
+                      "children": [
+                        {
+                          "type": "block",
+                          "id": "files",
+                          "content": {
+                            "mod": "files"
+                          }
+                        },
+                        {
+                          "type": "block",
+                          "id": "changes",
+                          "content": {
+                            "mod": "changes"
+                          }
+                        }
+                      ],
+                      "active": "files"
+                    }
+                  ],
+                  "size": {
+                    "px": 475
+                  },
+                  "min": 280,
+                  "max": 900,
+                  "hidden": true,
+                  "background": "chrome",
+                  "border": {
+                    "width": 2,
+                    "color": "border"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "name": "Omarchy Workspace"
+}

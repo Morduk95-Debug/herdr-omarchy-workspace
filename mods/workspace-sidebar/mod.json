@@ -1,0 +1,8 @@
+{
+  "place": "none",
+  "palette": [
+    { "title": "Sidebar: mostra o nascondi le sessioni in esecuzione", "command": "workspace-sidebar.running", "words": "filter running" },
+    { "title": "Sidebar: fissa o rimuovi la scheda corrente", "command": "workspace-sidebar.pin-current", "words": "pin unpin" },
+    { "title": "Sidebar: aggiorna chat e progetti Codex", "command": "workspace-sidebar.refresh", "words": "refresh" }
+  ]
+}
