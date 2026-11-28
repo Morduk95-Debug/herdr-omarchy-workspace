@@ -68,8 +68,18 @@ async function scan() {
     }
   }
   // Claude Code questions still waiting are not in the transcript yet: take them from Herdr's status.
-  const local = terminals().filter((t) => machineOf(t.address) === null && t.state !== "finished");
-  found.push(...statusQuestions(local, found.map((q) => q.terminal)));
+  // terminals() carries only the status word, so read the full report of blocked Claude terminals.
+  const done = new Set(found.map((q) => q.terminal));
+  const blocked = terminals().filter((t) => machineOf(t.address) === null && t.state !== "finished"
+    && t.status === "blocked" && !done.has(t.address)
+    && /claude/.test([t.report?.app, t.program?.key, t.agent, t.name].filter(Boolean).join(" ").toLowerCase()));
+  const detailed = [];
+  for (const t of blocked) {
+    const r = await hc(["get", t.address]).catch(() => null);
+    if (r?.code !== 0) continue;
+    try { detailed.push(JSON.parse(r.stdout)); } catch { /* not JSON: skip */ }
+  }
+  found.push(...statusQuestions(detailed, [...done]));
   return found.sort((a, b) => b.asked - a.asked);
 }
 
